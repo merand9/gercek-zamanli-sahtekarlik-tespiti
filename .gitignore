@@ -1,0 +1,20 @@
+# Veri dosyaları
+data/raw/
+*.csv
+
+# Sanal ortam
+.venv/
+venv/
+
+# Jupyter geçici dosyaları
+.ipynb_checkpoints/
+
+# Python önbelleği
+__pycache__/
+*.py[cod]
+
+# İşletim sistemi dosyaları
+.DS_Store
+
+# Editör ayarları
+.vscode/
