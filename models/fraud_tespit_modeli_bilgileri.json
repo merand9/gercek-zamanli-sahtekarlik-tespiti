@@ -1,0 +1,30 @@
+{
+  "model_adi": "HistGradientBoosting",
+  "karar_esigi": 0.993531024701754,
+  "dogrulama_pr_auc": 0.9999942606036591,
+  "dogrulama_roc_auc": 0.9999999643113751,
+  "test_metrikleri": {
+    "precision": 0.9992012779552716,
+    "recall": 0.9992012779552716,
+    "f1": 0.9992012779552716,
+    "pr_auc": 0.9992119638503741,
+    "roc_auc": 0.9997471386566403,
+    "tn": 88213,
+    "fp": 1,
+    "fn": 1,
+    "tp": 1251
+  },
+  "ozellik_sutunlari": [
+    "zaman_adimi",
+    "saat",
+    "gun",
+    "islem_turu",
+    "islem_tutari",
+    "log_islem_tutari",
+    "gonderen_onceki_bakiye",
+    "alici_onceki_bakiye",
+    "gonderen_bakiye_yetersiz_mi",
+    "tutar_gonderen_bakiye_orani",
+    "tutar_alici_bakiye_orani"
+  ]
+}
