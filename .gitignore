@@ -18,3 +18,7 @@ __pycache__/
 
 # Editör ayarları
 .vscode/
+# Gercek zamanli akis calisma zamani dosyalari
+stream_input/
+stream_output/
+stream_checkpoint/
