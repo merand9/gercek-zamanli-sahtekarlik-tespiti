@@ -8,6 +8,7 @@ okuyup gosterir:
     - ortalama tahmin gecikmesi (ms)
     - batch bazinda fraud tespitlerinin akis icindeki davranisi
     - son islemler tablosu (risk skoru, tahmin, gercek etiket)
+    - risk skoru dagilimi
 
 Kullanim (proje kok dizininden, simulator.py ve streaming_pipeline.py
 calisirken AYRI bir terminalde):
@@ -74,6 +75,13 @@ def ciz() -> None:
     oran = (toplam_fraud / toplam_islem * 100) if toplam_islem else 0
     c4.metric("Fraud tespit orani", f"%{oran:.3f}")
 
+    hatali_batch = metrik.get("hatali_batch_sayisi", 0)
+    if hatali_batch:
+        st.warning(
+            f"{hatali_batch} batch islenirken hata olustu ve atlandi. Detaylar icin "
+            "logs/streaming_pipeline.log dosyasina bak."
+        )
+
     st.subheader("Batch bazli izlenebilirlik (giris -> on isleme -> tahmin -> esik)")
     batch_df = pd.DataFrame(metrik.get("son_batchler", []))
     if not batch_df.empty:
@@ -111,6 +119,15 @@ def ciz() -> None:
         )
     else:
         st.write("Henuz islem yok.")
+
+    st.subheader("Risk skoru dagilimi (son islemler)")
+    if not df.empty and "risk_skoru" in df.columns:
+        binler = pd.cut(df["risk_skoru"], bins=10, include_lowest=True)
+        dagilim = binler.value_counts().sort_index()
+        dagilim.index = [f"{aralik.left:.2f}-{aralik.right:.2f}" for aralik in dagilim.index]
+        st.bar_chart(dagilim)
+    else:
+        st.write("Henuz risk skoru verisi yok.")
 
 
 with st.sidebar:
